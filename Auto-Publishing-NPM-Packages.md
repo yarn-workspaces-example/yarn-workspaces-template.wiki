@@ -36,7 +36,7 @@ Before you can use the "Build and Publish Packages" workflow, you need to set up
     * `URL`: The URL that will be shown on the deployment status. You can set it as something like `https://npmjs.com/~<your-org>` or `https://github.com/orgs/<your-org>/packages`.
 4. Add the following secrets:
     * `NPM_AUTH_TOKEN`: The NPM authentication token.
-        - This can be omitted if you are using the GitHub Packages registry, as it will use the `GITHUB_TOKEN` provided by GitHub workflow run for authentication - inheriting the permissions of packages access from your repository.
+        - This can be omitted if you are using the GitHub Packages registry, as it will use the `GITHUB_TOKEN` provided by GitHub workflow run for authentication - inheriting the permissions of packages access from your repository. You may need to [allow "Read and write permissions" for your workflow in your GitHub organization and repository settings](https://github.com/yarn-workspaces-example/yarn-workspaces-template/assets/3784687/7064807c-6ae6-4ccb-b62e-c0b15817698c).
         - For NPM, you can generate a new Granular Access Token on your NPM account settings page (`https://www.npmjs.com/settings/<your-name>/tokens/granular-access-tokens/new`), be sure to give it the necessary permissions under "Packages and scopes" - "Read and write" for the selected packages and/or scopes.
 5. Finally, edit the `pack-and-publish-packages.yml` file in the `.github/workflows` directory, and set the `environment` in the `matrix` to include only the name of environments that you want to publish to. Here's an example:
 
